@@ -1,0 +1,207 @@
+X-Wall 1.0   |   Sysop guide
+============================================================
+LolWall by Craig Hendricks (CodeFenix), ConstructiveChaos BBS
+https://github.com/codefenix-dev/LolWall-sbbs
+C++ adaptation of the original Synchronet v0.260502 release.
+Keep LICENSE, LICENSE-support and CREDITS.txt with this door.
+
+QUICK INSTALL
+
+1. Extract the matching package into a new folder under your board.
+   Windows uses Doors\x-wall. Linux and FreeBSD use doors/x-wall.
+   Use the x86 (i386) build for 32-bit execution. Use the matching
+   amd64 alternative on a 64-bit Unix host without 32-bit support.
+   Unix executables are static. If necessary, run chmod +x x-wall.
+   The BBS account needs write access in this folder for x-wall.dat
+   and x-wall.dat.lock. Keep the same account across all nodes.
+
+2. In SFXConfig open Doors, Main Doors. Add a native program.
+
+   Name                 X-Wall
+   Code                 XWALL
+   Enabled              On
+   Program Type         Native
+   I/O Method           Socket
+   Binary I/O           Off
+   Drop File            DOOR32.SYS
+   Drop File Location   Node Directory
+   Allow multiple       On, with a separate drop folder per node
+   Command shell        Off
+   Automatic event      None for menu only
+   Event only           Off
+
+   Windows start-up directory    Doors\x-wall
+   Windows command line          x-wall.exe --drop "%D\DOOR32.SYS"
+
+   Linux / FreeBSD start-up      doors/x-wall
+   Linux / FreeBSD command       x-wall --drop "%D/DOOR32.SYS"
+
+   Use your board's normal access and execution requirements. They
+   control who may open the wall. The INI separately controls posting.
+   Save and place the saved door in a category such as Main. Test
+   from the caller's Doors menu. With SFX hotkeys enabled, press the
+   number once. An extra Enter can select No at the first prompt.
+
+3. To show the wall during login, set Run automatically on to Logon.
+   Leave Event only Off to keep the menu entry too. Turn it On if
+   the wall should appear only at login. Save and sign in again.
+   Look for the wall before the main menu. SFX launches the event.
+   There is no extra logon command or switch for X-Wall.
+
+ALTERNATE SFX SETTINGS
+
+For standard input/output, choose Native, Standard input/output,
+DOORDROP.INI, Node Directory. Keep the same start-up directory.
+
+   Windows         x-wall.exe --drop "%D\DOORDROP.INI"
+   Linux/FreeBSD   x-wall --drop "%D/DOORDROP.INI"
+
+For BBSDEV.DRP, change the drop type and filename together. Each
+caller needs a private drop folder. Share one program and wall folder
+among nodes. Use a local disk with reliable locks. Keep your drop
+files out of public download areas.
+
+OTHER BBS SOFTWARE
+
+Replace %D with your BBS's drop-folder token or a quoted full path.
+Example for an inherited DOOR32 socket on Windows
+
+   C:\BBS\Doors\x-wall\x-wall.exe --drop "C:\BBS\Node1\DOOR32.SYS"
+
+Use a native process with inherited, connected byte-stream socket or
+raw standard I/O and no host echo. Let the BBS handle Telnet and SSH.
+DOOR32.SYS mode 0 uses standard I/O. Mode 2 uses the inherited socket.
+BBSDEV.DRP 1.0 and DOORDROP.INI use the declared stdio or socket mode.
+XTRN.DAT uses the SFX socket field when present. A path alone cannot
+pass a socket. The BBS must make it inheritable. If a launcher cannot
+do so, use a standard I/O profile. No COM, FOSSIL, DOS or UART driver.
+
+Additional standard I/O layouts follow SFX's field positions
+   DOOR.SYS (31 and 52), DORINFO1.DEF / DORINFO#.DEF, SFDOORS.DAT,
+   CHAIN.TXT, TRIBBS.SYS, CALLINFO.BBS, DOORFILE.SR and the SFX
+   PCBOARD.SYS + USERS.SYS pair. Select DORINFO*.DEF for the QBBS
+   pair. EXITINFO.BBS alone is not used. Some legacy files expose
+   a real name instead of a handle. Check the displayed name on a
+   private test board before enabling access.
+
+Use --drop FILE for deterministic selection. A positional path works.
+Without a path the door tries DOORDROP_INI or BBSDEV_DRP in the
+environment, then common drop filenames in the current directory.
+Use an explicit path for a numbered DORINFO file or multiple drops.
+The door fails closed on invalid primary drop files. It never silently
+selects local Sysop mode. Exact per-BBS compatibility depends on the
+drop writer and launch method.
+
+LOCAL CHECKS
+
+   Windows         x-wall.exe /L --name Xbit
+   Linux/FreeBSD   ./x-wall /L --name Xbit
+
+/L is an explicit local Sysop test. Never use it for callers. It can
+post to the real wall. Use --dir PATH for a separate folder with its
+own art, INI and history. Otherwise these live beside the executable.
+--no-fade speeds up slow links. --plain uses the basic text interface.
+--version prints credits. --help lists arguments. The BBS manages
+the session limit. Absolute BBSDEV expiry and timestamped DOORDROP
+limits are also checked. Input times out after five idle minutes.
+
+WHAT CALLERS SEE
+
+Use an 80-column ANSI terminal with at least 24 rows. CP437 gives
+the classic IBM look. The newest lines fade in, oldest first. Press
+Y to post or Enter for No. Space, Tab and arrows switch the choice.
+View-only callers get a pause. Type text and |NN colors together.
+Backspace or Delete removes the last input character. Esc cancels.
+The colored preview counts visible CP437 cells. A red count means
+shorten your message. Enter reviews it, then Enter or Y confirms.
+N cancels. After an attempt, the refreshed wall waits for a key.
+Plain terminals use line prompts with no art, colors or live preview.
+
+EXISTING WALL AND OPTIONS
+
+To migrate from LolWall, back up both folders and stop both doors.
+Copy the files into the X-Wall folder using these new names.
+
+   lolwall.dat  -> x-wall.dat    Existing posts
+   lolwall.ini  -> x-wall.ini    Optional custom settings
+   lolwall.msg  -> x-wall.msg    Optional custom frame
+   lolwall.ans  -> x-wall.ans    Optional ANSI frame
+
+For a custom MSG frame, move the default x-wall.ans out of the folder.
+Keep the original bytes and line endings. Leave the old lock file
+behind. Check the new folder for existing posts before copying.
+Update the BBS entry to launch x-wall. Verify the wall before posting.
+New posts append to the original line format. Only the newest lines
+are displayed. Older lines stay on disk. To start over, stop all door
+sessions and rename x-wall.dat to a backup name. The next post makes
+a new file. The zero-byte .lock file can stay there between calls.
+Keep your data and customized art and INI when replacing the program.
+No caller records are included in this distribution.
+
+Edit x-wall.ini with a plain-text editor. Use one key per line with
+no section header. A leading semicolon is a comment. Changes apply
+at the next launch. Missing keys use the original defaults.
+
+   twits                Empty. Use ALICE;BOB to make aliases view-only.
+   minSecurityLevel     20. Lower levels may look but cannot post.
+   numberToDisplay      14. Number of recent records to display.
+   rowStart             8. First post row. Last must be 22 or earlier.
+   maxPostLength        60 visible characters. Valid range 1 to 61.
+   aliasColor           |03 for new posts.
+   sysopColor           |11 for new Sysop posts.
+   blankWallString      The wall is empty! Add something!
+
+Aliases are uppercased for ASCII matching. The twit check uses the
+whole name before the 15-cell display limit. A pipe in a new alias is
+shown as !. Account 1 receives Sysop color. With BBSDEV or DORINFO the
+supplied Sysop name is compared when there is no account number. This
+affects color only. DOORDROP uses X_SFX_LEVEL in [x-sfx] or USER_LEVEL
+in [user]. A missing level, including DOORFILE.SR, means level zero.
+Keep 20 unless you mean to let lower levels post. An alias on the
+twit list cannot post even if the security level is high enough.
+
+Pipe colors |00 through |15 set foreground, |16 through |23 set
+background. Example   Try |09blue |07and |04red|07!
+Colors do not count toward the visible limit. Raw input is capped at
+1024 bytes. File text is CP437. Characters outside that repertoire
+may be substituted. Caller-supplied controls are filtered.
+
+MAKE YOUR OWN HEADER AND BOX
+
+Use an ANSI editor in IBM PC / CP437 mode. Keep the artwork in the
+same directory as x-wall.ini. The default fits an 80x25 screen.
+
+   x-wall.msg or x-wall.ans       Complete wall, rows 1 through 22
+   header.msg  or header.ans      Replace only rows 1 through 6
+   box.msg     or box.ans         Replace only rows 7 through 22
+
+At each step .ans takes priority over .msg. Use only one spelling
+per name. Lowercase filenames are recommended on Unix. The full frame
+loads first. A separate header or box clears and replaces its region.
+Remove either override to restore that part of the full frame. The
+door reads the files at launch. No recompile or restart is needed.
+
+For a split frame, draw the header as a 6-line strip. Draw the box
+as a 16-line strip starting at its own first line. Use 79 columns,
+CRLF or LF, ANSI colors and spaces. Avoid absolute positioning, full
+screen clears and cursor jumps in strips. Keep box sides at columns 1
+and 79. Leave columns 2 through 78 blank on screen rows 8 through 21.
+Names begin at column 2 and posts at 19. The prompt is on row 23.
+With custom row settings, use a matching full frame. A 61-character
+post reaches column 79, so move or omit the right edge for that layout.
+
+The default x-wall.ans uses CodeFenix's graffiti frame with an edited
+header and room for fourteen 60-character posts. Copy the samples
+art/header-sample.ans and art/box-sample.ans into the door directory
+as header.ans and box.ans to edit the two sections independently.
+
+To use the original LolWall frame, back up x-wall.ans outside the door
+folder, move it out of the way and copy art/original.msg to x-wall.msg.
+The original has decorative corners that can overlap long posts.
+When using a custom MSG frame, remember that x-wall.ans takes priority.
+
+Files can contain ANSI or Synchronet Ctrl-A normal, bright, foreground,
+background, right-spacing and end markers.
+SAUCE metadata is ignored after the DOS EOF byte. Use display art only.
+Synchronet macros, JavaScript, system commands and file includes are
+not executed. See CREDITS.txt for artwork and source details.

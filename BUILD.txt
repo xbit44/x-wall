@@ -1,0 +1,37 @@
+X-Wall 1.0 - build from the source archive
+==================================================
+Original LolWall by Craig Hendricks (CodeFenix)
+https://github.com/codefenix-dev/LolWall-sbbs
+
+Run from the extracted source folder. Use a C++17 toolchain with
+std::filesystem and std::from_chars. No Synchronet runtime or SFX
+libraries are needed. Use the art and INI beside the program or
+pass --dir pointing at the folder with these files.
+
+Windows x86, Visual Studio 2022 with Desktop C++ and CMake
+
+  cmake -S . -B out -G "Visual Studio 17 2022" -A Win32
+  cmake --build out --config Release
+  out\Release\x-wall.exe /L --dir .
+
+Linux x86 with matching 32-bit development libraries
+
+  g++ -std=c++17 -D_FILE_OFFSET_BITS=64 -m32 -O2 -pthread -static -s main.cpp drop.cpp history.cpp terminal.cpp -o x-wall
+
+FreeBSD x86 with the 32-bit developer libraries
+
+  c++ -std=c++17 -m32 -O2 -pthread -static -s main.cpp drop.cpp history.cpp terminal.cpp -o x-wall
+
+For amd64, build on the matching target with -m64. To use your own
+system libraries omit -static. Run the binary on the matching OS.
+
+Regression tests use Python 3 and isolated files, including a
+loopback-only TCP socket. Python is not needed to run the door.
+
+  python3 tests/check.py ./x-wall .
+  py tests\check.py out\Release\x-wall.exe .
+
+Original Synchronet source and docs are in upstream/ for review.
+Their SCFG setup applies only to the JavaScript original. Use SYSOP.txt
+for this port. Rebuild the native program after changing the C++.
+Art and INI changes are read on each launch.

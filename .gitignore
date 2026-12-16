@@ -1,0 +1,8 @@
+/out/
+/build/
+/x-wall
+/x-wall.exe
+*.dat
+*.lock
+__pycache__/
+*.pyc

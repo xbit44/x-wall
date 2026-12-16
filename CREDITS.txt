@@ -1,0 +1,22 @@
+X-Wall | Independent C++ port of LolWall
+
+LolWall (Local Oneliner Wall)
+Original design, code, animation, live editor and wall format by
+Craig Hendricks (CodeFenix), ConstructiveChaos BBS
+codefenix@conchaos.synchro.net
+https://conchaos.synchro.net
+https://github.com/codefenix-dev/LolWall-sbbs
+
+This C++17 port adapts his LolWall for Synchronet v0.260502, commit
+9d4ef711fa80eb17b41fbfe9a202c3375664414a. The original MIT notice is in
+LICENSE. Please keep Craig's credit and the license with all copies.
+X-Wall is maintained independently by xbit with assistance from OpenAI
+Codex. Please direct X-Wall support questions to xbit.
+
+Native drop-file and terminal support adapted from SFXGuess32 by xbit ops.
+See LICENSE-support. This door does not require the SFX executable or SDK.
+
+The default x-wall.ans is based on CodeFenix's original LolWall
+graffiti frame. xbit adapted the header for use across BBS systems.
+The posting area was adjusted to fit fourteen full-width entries.
+The original frame is included as art/original.msg.
