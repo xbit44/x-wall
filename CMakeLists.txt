@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.15)
-project(X-Wall VERSION 1.0.0 LANGUAGES CXX)
+project(X-Wall VERSION 1.0.1 LANGUAGES CXX)
 add_executable(x-wall main.cpp drop.cpp terminal.cpp history.cpp)
 target_compile_features(x-wall PRIVATE cxx_std_17)
 if(WIN32)

@@ -1,4 +1,4 @@
-X-Wall 1.0   |   Sysop guide
+X-Wall 1.0.1   |   Sysop guide
 ============================================================
 LolWall by Craig Hendricks (CodeFenix), ConstructiveChaos BBS
 https://github.com/codefenix-dev/LolWall-sbbs
@@ -110,6 +110,8 @@ WHAT CALLERS SEE
 Use an 80-column ANSI terminal with at least 24 rows. CP437 gives
 the classic IBM look. The newest lines fade in, oldest first. Press
 Y to post or Enter for No. Space, Tab and arrows switch the choice.
+On ANSI terminals, the blue highlight moves while the labels stay put.
+Add something? starts on No. The final OK? starts on Yes.
 View-only callers get a pause. Type text and |NN colors together.
 Backspace or Delete removes the last input character. Esc cancels.
 The colored preview counts visible CP437 cells. A red count means

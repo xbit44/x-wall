@@ -1,4 +1,4 @@
-X-Wall 1.0 - build from the source archive
+X-Wall 1.0.1 - build from the source archive
 ==================================================
 Original LolWall by Craig Hendricks (CodeFenix)
 https://github.com/codefenix-dev/LolWall-sbbs

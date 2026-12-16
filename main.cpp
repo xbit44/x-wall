@@ -12,7 +12,7 @@ namespace {
 using std::string;
 using View = std::string_view;
 const string reset="\033[0m", hide="\033[?25l", show="\033[?25h", clear="\033[2J\033[H";
-const char credit[] = "X-Wall 1.0 - LolWall by Craig Hendricks (CodeFenix)\n"
+const char credit[] = "X-Wall 1.0.1 - LolWall by Craig Hendricks (CodeFenix)\n"
     "ConstructiveChaos BBS  https://github.com/codefenix-dev/LolWall-sbbs\n";
 
 string at(unsigned x,unsigned y) {
@@ -245,11 +245,23 @@ struct Door {
     }
     bool prompt(bool add) {
         bool yes=!add;
-        string q=add?"Add something? ":"OK? ";
+        const string q=add?"Add something? ":"OK? ";
+        // Keep the default answer on the left, as in noyesbar and yesnobar.
+        const auto choice=[](const string& label,bool selected) {
+            return selected ? ink(17)+ink(15)+"["+label+"]"+reset : ink(9)+" "+label+" ";
+        };
+        if (ansi) {
+            const char* mark=session.terminal_encoding==Encoding::ascii?"x":"\xfb";
+            send((add?at(25,23):string("\r"))+hide+reset+ink(9)+"["+ink(11)+mark+ink(9)+"] "+ink(14)+q);
+        }
+        bool redraw=false;
         for (;;) {
             if (ansi) {
-                auto options=yes?ink(9)+"["+ink(15)+"Yes"+ink(9)+"] No ":ink(9)+"["+ink(15)+"No"+ink(9)+"] Yes";
-                send((add?at(25,23):string("\r"))+ink(9)+"["+ink(11)+"J"+ink(9)+"] "+ink(14)+q+options+reset+" "+show);
+                const string options=add ? choice("No",!yes)+choice("Yes",yes)
+                                         : choice("Yes",yes)+choice("No",!yes);
+                // Both arrangements occupy nine columns. Only redraw the choices.
+                send((redraw?"\033[9D":"")+options+reset);
+                redraw=true;
             } else send("\r"+q+(yes?"[Y/n] ":"[y/N] "));
             int c=key();
             if (c==13) return yes;

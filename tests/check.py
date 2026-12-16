@@ -58,8 +58,27 @@ def tests():
     version=subprocess.check_output([exe,'--version'])
     assert b'X-Wall' in version and b'CodeFenix' in version and b'LolWall' in version
     assert b'x-wall --drop' in subprocess.check_output([exe,'--help'])
+    # Compare terminal bytes including styles, fixed column widths and redraws.
+    reset=b'\x1b[0m'
+    def button(word,selected):
+        if selected:return b'\x1b[44m\x1b[1;37m['+word+b']'+reset
+        return b'\x1b[1;34m '+word+b' '
+    def bar(first,second):
+        a=button(first,True)+button(second,False)+reset
+        b=button(first,False)+button(second,True)+reset
+        return a,b'\x1b[9D'+b+b'\x1b[9D'+a
+    mark=b'\x1b[1;34m[\x1b[1;36m\xfb\x1b[1;34m] \x1b[1;33m'
+    no,toggle=bar(b'No',b'Yes')
+    yes,confirm=bar(b'Yes',b'No')
+    out=launch(b'\x1b[C\x1b[D \t\r',p)
+    assert mark+b'Add something? '+no+toggle*2 in out and out.count(b'Add something?')==1
+    assert mark.replace(b'\xfb','\u221a'.encode()) in launch(b'N',drop(ini(),'DOORDROP.INI'))
+    out=launch(b'\x1b[C\rTesting\r\x1b[D\rX',p)
+    assert mark+b'OK? '+yes+confirm.split(b'\x1b[9D'+yes)[0] in out and not data.exists()
+    print('PASS fixed buttons, blue lightbar, CP437/UTF-8 checkmark, arrows, Space, Tab and cancel')
     sample=b'This is how it looks when a |09caller |07adds text!|06!|04!|02!'
-    out=launch(b'Y'+sample+b'\r\rX',p)
+    out=launch(b'Y'+sample+b'\r\x1b[D\x1b[C\rX',p)
+    assert mark+b'OK? '+yes+confirm in out
     assert b'48 of 60' in out and b'\x1b[1;34mcaller' in out and b'Pipe colors:' in out
     assert data.read_bytes()==b'|03            JOE|08: |07'+sample+b'|07|16\n'
     assert b'Added!' in out and out.endswith(b'\x1b[?25h\x1b[2J\x1b[H')

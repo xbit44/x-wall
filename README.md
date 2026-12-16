@@ -23,7 +23,7 @@ Add the door to a menu. For automatic display before the main menu, select **Run
 
 ## Post a line
 
-Press **Y** to write or **Enter** to skip. Use the arrow keys to switch choices. Pipe colors such as `|09` and `|14` do not count against the default 60 visible characters. Press **Enter** to review, then **Enter** to save or **N** to cancel.
+Press **Y** to write or **Enter** to skip. Use arrows, Space or Tab to move the blue highlight between fixed answers. The first prompt defaults to No and the final confirmation defaults to Yes. Pipe colors such as `|09` and `|14` do not count against the default 60 visible characters. Press **Enter** to review, then **Enter** to save or **N** to cancel.
 
 ![The live color preview in SyncTERM](screens/editor.png)
 
