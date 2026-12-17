@@ -7,8 +7,12 @@ Keep LICENSE, LICENSE-support and CREDITS.txt with this door.
 
 QUICK INSTALL
 
-1. Extract the matching package into a new folder under your board.
-   Windows uses Doors\x-wall. Linux and FreeBSD use doors/x-wall.
+Package 1.0.1-r1 has the same door as 1.0.1. No reinstall is needed.
+The archive has FILE_ID.DIZ at the root and no enclosing folder.
+
+1. Create Doors\x-wall on Windows or doors/x-wall on Linux or FreeBSD.
+   Extract the matching platform archive directly into that folder.
+   Keep the art subdirectory and its sample files together.
    Use the x86 (i386) build for 32-bit execution. Use the matching
    amd64 alternative on a 64-bit Unix host without 32-bit support.
    Unix executables are static. If necessary, run chmod +x x-wall.

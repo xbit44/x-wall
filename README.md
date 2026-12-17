@@ -8,8 +8,10 @@ A local one-liner wall for Windows, Linux and FreeBSD BBSs. Callers can leave a 
 
 ## Install
 
+Package revision **1.0.1-r1** contains the same executable as 1.0.1. Existing 1.0.1 installations need no update. For BBS file lists, use the attached platform archive or the flat `X-Wall-1.0.1-r1-Source.zip`. Each includes `FILE_ID.DIZ` at the root.
+
 1. [Download a release](https://github.com/xbit44/x-wall/releases/latest) for your BBS host. Windows uses x86. Linux and FreeBSD each have i386 and amd64 builds. Choose amd64 on 64-bit Unix hosts without 32-bit compatibility.
-2. Extract the archive under your doors directory. Give the BBS account write access to the x-wall directory. Use a separate drop-file directory for each node.
+2. Create `Doors\x-wall` on Windows or `doors/x-wall` on Linux and FreeBSD. Extract the platform archive directly into that folder and keep the `art/` subdirectory. Give the BBS account write access to the x-wall directory. Use a separate drop-file directory for each node.
 3. For a local preview, run `x-wall.exe /L` on Windows or `./x-wall /L` on Unix from the extracted folder. Local mode can write real posts. Never configure /L for callers.
 
 For Spitfire-X, add a native door under **SFXConfig → Doors → Main Doors**. Choose Socket, DOOR32.SYS, Node Directory, Binary I/O off and Command shell off.

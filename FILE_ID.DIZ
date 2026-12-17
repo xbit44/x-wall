@@ -1,7 +1,7 @@
-X-Wall 1.0.1 | Local Oneliner Wall
+X-Wall 1.0.1-r1 Source
+One-liner wall with live color preview.
 Original LolWall by Craig Hendricks
-(CodeFenix) of ConstructiveChaos BBS
-C++ door for Windows, Linux and FreeBSD
-Animated lines, live pipe-color preview,
-custom ANSI/MSG art and logon support.
-Setup and migration in SYSOP.txt.
+(CodeFenix) of ConstructiveChaos BBS.
+Flat packages with root FILE_ID.DIZ.
+Released: Dec-17-2026
+https://github.com/xbit44/x-wall
